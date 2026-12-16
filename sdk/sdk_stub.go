@@ -81,6 +81,15 @@ func cryptoRlpDecode(hexData *string) *string
 //go:wasmimport sdk crypto.sp1_verify_groth16
 func cryptoSp1VerifyGroth16(proof *string, publicInputs *string, sp1VkeyHash *string, groth16Vk *string, vkRoot *string) *string
 
+// crypto.bls_verify_g1 exists on the host only from consensus 0.21.0. A
+// contract that imports it does NOT get an error from an older node — the
+// module fails to instantiate there, so every call to the contract fails. Do
+// not deploy a contract that uses BlsVerifyG1 to a network whose active
+// consensus version is below 0.21.0.
+//
+//go:wasmimport sdk crypto.bls_verify_g1
+func cryptoBlsVerifyG1(pubkeyHex *string, msgHex *string, sigHex *string) *string
+
 //go:wasmimport env abort
 func abort(msg, file *string, line, column *int32)
 
